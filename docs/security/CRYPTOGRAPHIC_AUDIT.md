@@ -16,8 +16,8 @@
 | Evaluation Layer | Coverage / Status | Audit Confidence Assessment |
 |---|---|---|
 | **First-Party Code (`src/`, `scripts/`)** | **100% Audited** (8 Crypto Primitive(s) Inventoried across C/C++ (5), Objective-C (8), Objective-C++ (1), Swift (6)) | 🟢 **HIGH** (Direct AST & SAST verified) |
-| **Third-Party Supply Chain** | **42.1%** (8 of 19 dependencies cataloged) | 🔴 LOW (Known profiles assimilated) |
-| **Overall Audit Confidence Score** | **45.0%** | 🔴 LOW (11 unassimilated supply chain dependencies) |
+| **Third-Party Supply Chain** | **50.0%** (10 of 20 dependencies cataloged) | 🟡 MEDIUM (Known profiles assimilated) |
+| **Overall Audit Confidence Score** | **52.4%** | 🟡 MEDIUM (10 unassimilated supply chain dependencies) |
 
 | **System OS Inventory** | **Pending Update** | 🟡 **Warning** (Local OS crypto components not yet inventoried) |
 
@@ -58,7 +58,6 @@
 | `RealmSwift` | 3.1.1 | `pkg:cocoapods/RealmSwift@3.1.1` | 🟡 Unassimilated (No upstream CBOM) |
 | `couchbase-lite-ios` | 1.4.1 | `pkg:cocoapods/couchbase-lite-ios@1.4.1` | 🟡 Unassimilated (No upstream CBOM) |
 | `couchbase-lite-ios/SQLite` | 1.4.1 | `pkg:cocoapods/couchbase-lite-ios%2FSQLite@1.4.1` | 🟡 Unassimilated (No upstream CBOM) |
-| `dependabot/fetch-metadata` | v3.1.0 | `pkg:github/dependabot/fetch-metadata@v3.1.0` | 🟡 Unassimilated (No upstream CBOM) |
 
 ### ⚛️ Post-Quantum Cryptography (PQC) Modernization Roadmap
 
