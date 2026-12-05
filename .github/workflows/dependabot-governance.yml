@@ -1,0 +1,61 @@
+name: Dependabot Governance
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  schedule:
+    - cron: '0 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-config:
+    name: Validate Dependabot Config
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Validate .github/dependabot.yml
+        uses: jsoehner/jsi-depend-manager@a7e261255c8310474f45108fbbb9994c69b5626b # v1.1.0
+        with:
+          mode: validate
+          config-path: .github/dependabot.yml
+
+  alert-gate:
+    name: Dependabot Alert Posture
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+      security-events: read
+    steps:
+      - name: Severity-tiered Dependabot alert check
+        uses: jsoehner/jsi-depend-manager@a7e261255c8310474f45108fbbb9994c69b5626b # v1.1.0
+        with:
+          mode: alert-gate
+          fail-on-critical-high: 'false'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+  auto-merge:
+    name: Dependabot Auto-Merge
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Hardened Dependabot PR auto-merge & security guidance
+        uses: jsoehner/jsi-depend-manager@a7e261255c8310474f45108fbbb9994c69b5626b # v1.1.0
+        with:
+          mode: auto-merge
+          github-token: ${{ secrets.GITHUB_TOKEN }}
