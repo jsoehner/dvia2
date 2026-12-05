@@ -16,8 +16,8 @@
 | Evaluation Layer | Coverage / Status | Audit Confidence Assessment |
 |---|---|---|
 | **First-Party Code (`src/`, `scripts/`)** | **100% Audited** (8 Crypto Primitive(s) Inventoried across C/C++ (5), Objective-C (8), Objective-C++ (1), Swift (6)) | 🟢 **HIGH** (Direct AST & SAST verified) |
-| **Third-Party Supply Chain** | **44.4%** (8 of 18 dependencies cataloged) | 🔴 LOW (Known profiles assimilated) |
-| **Overall Audit Confidence Score** | **47.4%** | 🔴 LOW (10 unassimilated supply chain dependencies) |
+| **Third-Party Supply Chain** | **42.1%** (8 of 19 dependencies cataloged) | 🔴 LOW (Known profiles assimilated) |
+| **Overall Audit Confidence Score** | **45.0%** | 🔴 LOW (11 unassimilated supply chain dependencies) |
 
 | **System OS Inventory** | **Pending Update** | 🟡 **Warning** (Local OS crypto components not yet inventoried) |
 
@@ -33,14 +33,14 @@
 
 | Component Name | Primitive | Key Length | Quantum Resistance Assessment | Provenance / Location(s) |
 |---|---|---|---|---|
-| `SHA-256` | hash | 256 | Quantum-Resistant (Grover's proof) | First-Party Code (SAST/AST)<br>`DVIA-v2/DVIA-v2/Vulnerabilities/Transport Layer Protection/Controller/TransportLayerProtectionViewController.swift:33`<br>`DVIA-v2/DVIA-v2/Vulnerabilities/Transport Layer Protection/Controller/TransportLayerProtectionViewController.swift:201` |
-| `CommonCrypto-SHA2` | hash | 256/384/512 | Quantum-Resistant (Grover's proof) | First-Party Code (SAST/AST)<br>`DVIA-v2/DVIA-v2/Vulnerabilities/Transport Layer Protection/Controller/TransportLayerProtectionViewController.swift:39`<br>`DVIA-v2/Pods/Realm/Realm/RLMAnalytics.mm:123` |
-| `PBKDF2-HMAC-SHA256` | kdf | 256 | Quantum-Resistant KDF / Password Hashing (Grover-resistant) | First-Party Code (SAST/AST)<br>`DVIA-v2/DVIA-v2/Vulnerabilities/Broken Cryptography/Controller/BrokenCryptographyPinDetailsViewController.swift:51`<br>`DVIA-v2/DVIA-v2/Vulnerabilities/Broken Cryptography/Controller/BrokenCryptographyPinDetailsViewController.swift:90` |
-| `PBKDF2-CommonCrypto` | kdf | 256 | Quantum-Resistant KDF / Password Hashing (Grover-resistant) | First-Party Code (SAST/AST)<br>`DVIA-v2/DVIA-v2/Vulnerabilities/Broken Cryptography/Controller/BrokenCryptographyPinDetailsViewController.swift:59`<br>`DVIA-v2/DVIA-v2/Vendor/RNCryptor/RNCryptor.m:33`<br>`DVIA-v2/DVIA-v2/Vendor/RNCryptor/RNCryptor.m:286` |
+| `Apple-X509-Certificate` | certificate | X.509 | Review key length for Grover resistance | First-Party Code (SAST/AST)<br>`DVIA-v2/Pods/couchbase-lite-ios/CouchbaseLiteListener.framework/Headers/CBLListener.h:95`<br>`DVIA-v2/Pods/couchbase-lite-ios/CouchbaseLite.framework/Headers/CBLReplication.h:154`<br>`DVIA-v2/Pods/couchbase-lite-ios/CouchbaseLite.framework/Headers/CBLAuthenticator.h:58`<br>`DVIA-v2/Pods/Realm/include/core/realm/util/network_ssl.hpp:163`<br>`DVIA-v2/Pods/Realm/include/core/realm/util/network_ssl.hpp:165` |
+| `CommonCrypto-SHA2` | hash | 256/384/512 | Quantum-Resistant (Grover's proof) | First-Party Code (SAST/AST)<br>`DVIA-v2/Pods/Realm/Realm/RLMAnalytics.mm:123`<br>`DVIA-v2/DVIA-v2/Vulnerabilities/Transport Layer Protection/Controller/TransportLayerProtectionViewController.swift:39` |
+| `PBKDF2-CommonCrypto` | kdf | 256 | Quantum-Resistant KDF / Password Hashing (Grover-resistant) | First-Party Code (SAST/AST)<br>`DVIA-v2/DVIA-v2/Vendor/RNCryptor/RNCryptor.m:33`<br>`DVIA-v2/DVIA-v2/Vendor/RNCryptor/RNCryptor.m:286`<br>`DVIA-v2/DVIA-v2/Vulnerabilities/Broken Cryptography/Controller/BrokenCryptographyPinDetailsViewController.swift:59` |
 | `AES-256-GCM` | block-cipher | 256 | Quantum-Resistant (Grover's proof) | First-Party Code (SAST/AST)<br>`DVIA-v2/DVIA-v2/Vendor/RNCryptor/RNCryptor.m:299` |
-| `CommonCrypto-Cipher` | block-cipher | 128/256 | Quantum-Resistant (Grover's proof) | First-Party Code (SAST/AST)<br>`DVIA-v2/DVIA-v2/Vendor/RNCryptor/RNCryptorEngine.m:45`<br>`DVIA-v2/DVIA-v2/Vendor/RNCryptor/RNCryptorEngine.m:79`<br>`DVIA-v2/DVIA-v2/Vendor/RNCryptor/RNCryptorEngine.m:101` |
 | `CommonCrypto-Insecure-Hash` | hash | 128/160 | Legacy bit-length (Recommend 256-bit upgrade) | First-Party Code (SAST/AST)<br>`DVIA-v2/DVIA-v2/Vendor/RNCryptor/RNOpenSSLCryptor.m:60`<br>`DVIA-v2/DVIA-v2/Vendor/RNCryptor/RNOpenSSLCryptor.m:79` |
-| `Apple-X509-Certificate` | certificate | X.509 | Review key length for Grover resistance | First-Party Code (SAST/AST)<br>`DVIA-v2/Pods/couchbase-lite-ios/CouchbaseLite.framework/Headers/CBLReplication.h:154`<br>`DVIA-v2/Pods/couchbase-lite-ios/CouchbaseLite.framework/Headers/CBLAuthenticator.h:58`<br>`DVIA-v2/Pods/couchbase-lite-ios/CouchbaseLiteListener.framework/Headers/CBLListener.h:95`<br>`DVIA-v2/Pods/Realm/include/core/realm/util/network_ssl.hpp:163`<br>`DVIA-v2/Pods/Realm/include/core/realm/util/network_ssl.hpp:165` |
+| `CommonCrypto-Cipher` | block-cipher | 128/256 | Quantum-Resistant (Grover's proof) | First-Party Code (SAST/AST)<br>`DVIA-v2/DVIA-v2/Vendor/RNCryptor/RNCryptorEngine.m:45`<br>`DVIA-v2/DVIA-v2/Vendor/RNCryptor/RNCryptorEngine.m:79`<br>`DVIA-v2/DVIA-v2/Vendor/RNCryptor/RNCryptorEngine.m:101` |
+| `SHA-256` | hash | 256 | Quantum-Resistant (Grover's proof) | First-Party Code (SAST/AST)<br>`DVIA-v2/DVIA-v2/Vulnerabilities/Transport Layer Protection/Controller/TransportLayerProtectionViewController.swift:33`<br>`DVIA-v2/DVIA-v2/Vulnerabilities/Transport Layer Protection/Controller/TransportLayerProtectionViewController.swift:201` |
+| `PBKDF2-HMAC-SHA256` | kdf | 256 | Quantum-Resistant KDF / Password Hashing (Grover-resistant) | First-Party Code (SAST/AST)<br>`DVIA-v2/DVIA-v2/Vulnerabilities/Broken Cryptography/Controller/BrokenCryptographyPinDetailsViewController.swift:51`<br>`DVIA-v2/DVIA-v2/Vulnerabilities/Broken Cryptography/Controller/BrokenCryptographyPinDetailsViewController.swift:90` |
 
 ### ⚠️ Unassimilated Third-Party Binaries & Cryptographic Blind Spots
 
@@ -58,6 +58,7 @@
 | `RealmSwift` | 3.1.1 | `pkg:cocoapods/RealmSwift@3.1.1` | 🟡 Unassimilated (No upstream CBOM) |
 | `couchbase-lite-ios` | 1.4.1 | `pkg:cocoapods/couchbase-lite-ios@1.4.1` | 🟡 Unassimilated (No upstream CBOM) |
 | `couchbase-lite-ios/SQLite` | 1.4.1 | `pkg:cocoapods/couchbase-lite-ios%2FSQLite@1.4.1` | 🟡 Unassimilated (No upstream CBOM) |
+| `dependabot/fetch-metadata` | v3.1.0 | `pkg:github/dependabot/fetch-metadata@v3.1.0` | 🟡 Unassimilated (No upstream CBOM) |
 
 ### ⚛️ Post-Quantum Cryptography (PQC) Modernization Roadmap
 
