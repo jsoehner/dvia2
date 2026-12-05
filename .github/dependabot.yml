@@ -4,6 +4,15 @@ updates:
   directory: /
   schedule:
     interval: daily
-  open-pull-requests-limit: 5
+  open-pull-requests-limit: 10
   assignees:
   - jsoehner
+  commit-message:
+    prefix: ci(deps)
+  groups:
+    gha-minor-and-patch:
+      patterns:
+      - '*'
+      update-types:
+      - minor
+      - patch
