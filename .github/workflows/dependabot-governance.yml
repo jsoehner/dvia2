@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Validate .github/dependabot.yml
-        uses: jsoehner/jsi-depend-manager@a7e261255c8310474f45108fbbb9994c69b5626b # v1.1.0
+        uses: jsoehner/jsi-depend-manager@6acdbd2da492ee0c96197b2896c90d0fe1cc43a0 # v1.2.1
         with:
           mode: validate
           config-path: .github/dependabot.yml
@@ -37,7 +37,7 @@ jobs:
       security-events: read
     steps:
       - name: Severity-tiered Dependabot alert check
-        uses: jsoehner/jsi-depend-manager@a7e261255c8310474f45108fbbb9994c69b5626b # v1.1.0
+        uses: jsoehner/jsi-depend-manager@6acdbd2da492ee0c96197b2896c90d0fe1cc43a0 # v1.2.1
         with:
           mode: alert-gate
           fail-on-critical-high: 'false'
@@ -55,7 +55,7 @@ jobs:
       pull-requests: write
     steps:
       - name: Hardened Dependabot PR auto-merge & security guidance
-        uses: jsoehner/jsi-depend-manager@a7e261255c8310474f45108fbbb9994c69b5626b # v1.1.0
+        uses: jsoehner/jsi-depend-manager@6acdbd2da492ee0c96197b2896c90d0fe1cc43a0 # v1.2.1
         with:
           mode: auto-merge
           github-token: ${{ secrets.GITHUB_TOKEN }}
